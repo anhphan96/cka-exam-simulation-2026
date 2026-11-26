@@ -3,6 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source ../scripts/common.sh
 ns nginx-static
+k -n nginx-static delete cm nginx-config --ignore-not-found
+umask 077
 openssl req -x509 -nodes -newkey rsa:2048 -days 7 -subj /CN=web.k8s.local -keyout /tmp/cka-tls.key -out /tmp/cka-tls.crt
 k -n nginx-static create secret tls web-tls --key=/tmp/cka-tls.key --cert=/tmp/cka-tls.crt --dry-run=client -o yaml | k apply -f -
 cat > /tmp/cka-nginx.conf <<'EOF'

@@ -26,3 +26,5 @@ bash scripts/validate-question.sh 1
 15. Question-15-NetworkPolicy
 16. Question-16-Taints-Tolerations
 17. Question-17-Troubleshooting
+## v2 audit
+Fixed unbraced JSONPath expressions in validators; added checks for NodePort backend readiness, PVC binding, Gateway route/TLS, tolerations, and TLS handshake failure. Bash syntax and mocked HPA validator tested; no real cluster test. Fresh cluster required per question. Q5/Q10/Q13/Q14 still require the prerequisites above. Q14 expects an explicit PathPrefix / and TLS Terminate in this exercise. Q7 expects default kubectl CRD table header. Q11 reset deletes the lab ConfigMap.
