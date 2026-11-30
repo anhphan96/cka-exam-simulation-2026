@@ -1,30 +1,31 @@
-# CKA Exam Simulation — 17 labs
-Independent practice scenarios based on the supplied slide topics. Not verified live exam questions.
-
-Use a fresh disposable Ubuntu kubeadm cluster per question; never production. Questions 5, 10, 17 require explicit CKA_ALLOW_HOST_CHANGES=yes. Run as root on controlplane with kubectl, Python 3, PyYAML, curl, openssl; Helm for Q2. Q5 needs Docker and a compatible /root/cri-dockerd.deb supplied by you. Q10 needs a fresh CNI-free cluster; Q13 needs a working ingress controller; Q14 needs nginx-class GatewayClass and controller; Q15 needs a policy-capable CNI. Q16 needs a worker. Internet/image pulls required. Q3 uses a fixed lab budget rather than real node capacity. Q4 does not force preemption. Q17 simulates stale etcd endpoint on stacked etcd; recovery backup is outside manifest directory. Q11 uses port-forward instead of DNS. Q8 interprets relative as namespace and https as port name. Q2 uses argo lowercase. Q9 uses an available retained-policy PV, not an actual Released PV. Validators are partial checks, not official scoring; Q13/Q14 check resource configuration, not live routing. Q5 checks live sysctl values, not persistence. Setup scripts are not reset scripts. Do not run all setups on one cluster. No cluster execution performed by author.
+# CKA Exam Simulation V3 — 17 labs
+Based on the supplied V2 archive, not the live GitHub checkout. Independent practice, not official exam questions. Use a fresh disposable Ubuntu kubeadm cluster for each lab; never production. Internet, kubectl, Python 3, curl, openssl and image pulls required; Helm for Q2/Q13/Q14; PyYAML for Q2. Do not run all setups together. Setup is not a reset operation.
 
 ```bash
-bash scripts/run-question.sh 1
-bash scripts/validate-question.sh 1
+bash scripts/run-question.sh 13
+bash scripts/validate-question.sh 13
 ```
 
+Q13 bootstraps Traefik via Helm if no IngressClass exists, using a ClusterIP controller service. Q14 attempts to bootstrap NGINX Gateway Fabric via its OCI Helm chart when nginx-class is absent. These chart installs are not pinned or integration-tested; chart settings, network and Kubernetes compatibility may require adjustment. Existing classes are not proof of a working controller. Q13 uses a real HTTP check for the bootstrapped Traefik service; existing controllers need manual testing. Q14 checks Accepted/Programmed, not end-to-end TLS. Q3 estimates a conservative budget from allocatable minus existing requests and reserve (100m/128Mi), pins the lab workload to one eligible node; does not account for every scheduling constraint. Q9 seeds a database and releases its retained hostPath PV on a worker. Do not rerun Q9 on existing data. Q5 needs Docker and a compatible package at /root/cri-dockerd.deb; Q10 needs a CNI-free cluster; Q17 needs local stacked etcd. All three require CKA_ALLOW_HOST_CHANGES=yes. Q10 validator supports manifest and operator layouts but does not prove NetworkPolicy enforcement. Q15 requires policy-capable CNI. Q16 cleanup is available only for a disposable lab cluster. Q17 recovery backup is /root/cka-recovery/kube-apiserver.yaml. Q11 uses random local port. Q8 interprets https as port name. Q5 checks live sysctl values only. Q4 does not force preemption. Validators are partial checks, not official scoring.
+
+## Validation status
+Bash syntax checked; Python budget script compiled. No Kubernetes integration test, no chart fetch, no GitHub push. Q8/Q12/Q15/Q17 retain limitations of V2; no claim of complete cleanup or full functional validation.
+
 ## Index
-1. Question-01-HPA
-2. Question-02-ArgoCD
-3. Question-03-Resource-Allocation
-4. Question-04-PriorityClass
-5. Question-05-CRI-Dockerd
-6. Question-06-StorageClass
-7. Question-07-CRDs
-8. Question-08-NodePort
-9. Question-09-MariaDB-PVC
-10. Question-10-CNI
-11. Question-11-TLS-ConfigMap
-12. Question-12-Sidecar
-13. Question-13-Ingress
-14. Question-14-Gateway-API
-15. Question-15-NetworkPolicy
-16. Question-16-Taints-Tolerations
-17. Question-17-Troubleshooting
-## v2 audit
-Fixed unbraced JSONPath expressions in validators; added checks for NodePort backend readiness, PVC binding, Gateway route/TLS, tolerations, and TLS handshake failure. Bash syntax and mocked HPA validator tested; no real cluster test. Fresh cluster required per question. Q5/Q10/Q13/Q14 still require the prerequisites above. Q14 expects an explicit PathPrefix / and TLS Terminate in this exercise. Q7 expects default kubectl CRD table header. Q11 reset deletes the lab ConfigMap.
+- Question-01-HPA
+- Question-02-ArgoCD
+- Question-03-Resource-Allocation
+- Question-04-PriorityClass
+- Question-05-CRI-Dockerd
+- Question-06-StorageClass
+- Question-07-CRDs
+- Question-08-NodePort
+- Question-09-MariaDB-PVC
+- Question-10-CNI
+- Question-11-TLS-ConfigMap
+- Question-12-Sidecar
+- Question-13-Ingress
+- Question-14-Gateway-API
+- Question-15-NetworkPolicy
+- Question-16-Taints-Tolerations
+- Question-17-Troubleshooting

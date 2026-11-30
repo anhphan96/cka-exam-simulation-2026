@@ -2,7 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 source ../scripts/common.sh
-k get gatewayclass nginx-class
+if ! k get gatewayclass nginx-class >/dev/null 2>&1; then
+  command -v helm >/dev/null || { echo 'BLOCKED: Helm required for Gateway bootstrap'; exit 1; }
+  helm upgrade --install cka-ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric -n nginx-gateway --create-namespace --set nginxGateway.gatewayClassName=nginx-class --wait --timeout 5m
+fi
+k wait --for=condition=Accepted gatewayclass/nginx-class --timeout=180s
 ns web
 k -n web create deployment web --image=nginx:alpine --dry-run=client -o yaml | k apply -f -
 k get gatewayclass nginx-class
@@ -24,3 +28,5 @@ spec:
         pathType: Prefix
         backend: {service: {name: web, port: {number: 80}}}
 EOF
+
+k -n web rollout status deploy/web --timeout=180s

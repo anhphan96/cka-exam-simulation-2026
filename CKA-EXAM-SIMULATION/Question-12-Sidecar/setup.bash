@@ -19,3 +19,6 @@ spec:
         volumeMounts: [{name: logs, mountPath: /var/log}]
       volumes: [{name: logs, emptyDir: {}}]
 EOF
+
+k -n wordpress rollout status deploy/wordpress --timeout=120s
+k -n wordpress exec deploy/wordpress -- test -f /var/log/wordpress.log

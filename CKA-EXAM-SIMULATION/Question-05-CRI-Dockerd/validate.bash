@@ -5,7 +5,7 @@ source ../scripts/common.sh
 pass=0; fail=0
 check systemctl is-enabled cri-docker.service
 check systemctl is-active cri-docker.service
-check bash -c 'dpkg-query -W -f="${Status}" cri-dockerd | grep -qx "install ok installed"'
+check bash -c 'dpkg -s cri-dockerd | grep -qx "Status: install ok installed"'
 check eq "$(sysctl -n net.bridge.bridge-nf-call-iptables 2>/dev/null || true)" 1
 check eq "$(sysctl -n net.ipv6.conf.all.forwarding 2>/dev/null || true)" 1
 check eq "$(sysctl -n net.ipv4.ip_forward 2>/dev/null || true)" 1
